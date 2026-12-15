@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản trị</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <h1>Trang quản trị</h1>
+    <p id="msg" class="message"></p>
+    <div id="admin-content">
+      <div id="stats" class="stats"></div>
+
+      <section class="panel">
+        <h2>Quản lý nội dung sách</h2>
+        <form id="book-form">
+          <input type="hidden" name="id">
+          <label>Tên sách</label><input name="title" required>
+          <label>Tác giả</label><input name="author" required>
+          <div class="form-row">
+            <div><label>Thể loại</label><input name="category" value="Khác" list="cat-list"><datalist id="cat-list"></datalist></div>
+            <div><label>Đường dẫn ảnh bìa</label><input name="cover_url" placeholder="/uploads/... hoặc https://..."></div>
+          </div>
+          <label>Hoặc tải ảnh bìa từ máy (png, jpg, gif, webp, tối đa 2MB)</label>
+          <input type="file" id="cover-file" accept="image/png,image/jpeg,image/gif,image/webp">
+          <img id="cover-preview" class="cover" alt="" hidden style="max-width:120px;margin-bottom:12px">
+          <label>Mô tả</label><textarea name="description" rows="3"></textarea>
+          <label><input type="checkbox" name="is_ad"> Dùng làm sách quảng cáo ở popup trang chủ</label><br><br>
+          <button>Lưu sách</button> <button type="button" id="clear" class="secondary">Làm mới</button>
+        </form>
+        <div id="books-table"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Nội dung giới thiệu và thông tin liên hệ</h2>
+        <p class="muted">Hiển thị ở trang Giới thiệu và cuối trang chủ.</p>
+        <form id="site-form">
+          <label>Tiêu đề giới thiệu</label><input name="about_title" required maxlength="255">
+          <label>Nội dung giới thiệu (xuống dòng để tách đoạn)</label><textarea name="about_text" rows="5" maxlength="3000"></textarea>
+          <div class="form-row">
+            <div><label>Địa chỉ</label><input name="address" maxlength="255"></div>
+            <div><label>Email liên hệ</label><input name="email" type="email" maxlength="255"></div>
+          </div>
+          <div class="form-row">
+            <div><label>Điện thoại</label><input name="phone" maxlength="255"></div>
+            <div><label>Giờ làm việc</label><input name="hours" maxlength="255"></div>
+          </div>
+          <button>Lưu nội dung giới thiệu</button>
+        </form>
+      </section>
+
+      <section class="panel"><h2>Bình luận của người dùng</h2><div id="comments-table"></div></section>
+      <section class="panel"><h2>Ý kiến liên hệ</h2><div id="contacts-table"></div></section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

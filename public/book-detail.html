@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chi tiết sách</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <div id="detail">Đang tải...</div>
+    <section class="panel">
+      <h2>Bình luận và đánh giá</h2>
+      <form id="review-form">
+        <div class="form-row">
+          <div><label>Họ tên</label><input name="name" required maxlength="120"></div>
+          <div><label>Email</label><input name="email" type="email" required maxlength="180"></div>
+        </div>
+        <label>Điểm đánh giá</label>
+        <select name="rating">
+          <option value="5">5 sao - Rất hay</option>
+          <option value="4">4 sao - Hay</option>
+          <option value="3">3 sao - Bình thường</option>
+          <option value="2">2 sao - Chưa hay</option>
+          <option value="1">1 sao - Tệ</option>
+        </select>
+        <label>Nội dung bình luận</label>
+        <textarea name="content" rows="4" required></textarea>
+        <button>Gửi bình luận</button>
+        <p id="review-msg" class="message"></p>
+      </form>
+    </section>
+    <h2>Các bình luận</h2>
+    <div id="reviews"></div>
+    <section id="related-box" hidden>
+      <h2>Sách liên quan</h2>
+      <div id="related" class="books"></div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/js/common.js"></script>
+  <script src="/js/detail.js"></script>
+</body>
+</html>
