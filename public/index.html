@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BookReview - Trang chủ</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <section class="intro">
+      <h1>Chào mừng đến với BookReview</h1>
+      <p>Website giới thiệu sách và chia sẻ cảm nhận về những cuốn sách hay.</p>
+      <a class="btn" href="/books.html">Xem danh sách sách</a>
+    </section>
+    <h2>Sách nổi bật</h2>
+    <div id="book-list" class="books">Đang tải...</div>
+
+    <section class="about-home" id="gioi-thieu">
+      <h2 data-site="about_title">Giới thiệu</h2>
+      <div class="about-grid">
+        <div>
+          <div data-site-paragraphs="about_text"></div>
+          <a class="btn" href="/about.html">Xem trang giới thiệu</a>
+        </div>
+        <div>
+          <h3>Thông tin liên hệ</h3>
+          <p><b>Địa chỉ:</b> <span data-site="address"></span></p>
+          <p><b>Email:</b> <a data-site-mail href="#"></a></p>
+          <p><b>Điện thoại:</b> <span data-site="phone"></span></p>
+          <p><b>Giờ làm việc:</b> <span data-site="hours"></span></p>
+          <a href="/contact.html">Gửi ý kiến liên hệ</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/js/common.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Danh sách sách</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <h1>Danh sách sách</h1>
+    <div class="filters">
+      <div><label for="search">Tìm kiếm</label><input id="search" placeholder="Tên sách hoặc tác giả"></div>
+      <div><label for="f-category">Thể loại</label><select id="f-category"><option value="">Tất cả thể loại</option></select></div>
+      <div><label for="f-author">Tác giả</label><select id="f-author"><option value="">Tất cả tác giả</option></select></div>
+      <div><label for="f-rating">Đánh giá</label>
+        <select id="f-rating">
+          <option value="">Tất cả</option>
+          <option value="4">Từ 4 sao trở lên</option>
+          <option value="3">Từ 3 sao trở lên</option>
+          <option value="2">Từ 2 sao trở lên</option>
+        </select></div>
+      <button type="button" id="reset" class="secondary">Xóa lọc</button>
+    </div>
+    <p class="muted" id="count"></p>
+    <div id="book-list" class="books">Đang tải...</div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/js/common.js"></script>
+  <script src="/js/books.js"></script>
+</body>
+</html>
