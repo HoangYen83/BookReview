@@ -32,10 +32,10 @@ function bookCard(b) {
 
 function stars(n) { return '★'.repeat(n) + '☆'.repeat(5 - n); }
 
-// ----- Cookie -----
+// ----- Cookie (không truyền days -> session cookie, tự xóa khi đóng trình duyệt) -----
 function setCookie(name, value, days) {
-  const maxAge = days * 86400;
-  document.cookie = `${name}=${encodeURIComponent(value)}; path=/; max-age=${maxAge}; SameSite=Lax`;
+  const maxAge = days == null ? '' : `; max-age=${days * 86400}`;
+  document.cookie = `${name}=${encodeURIComponent(value)}; path=/${maxAge}; SameSite=Lax`;
 }
 function getCookie(name) {
   const hit = document.cookie.split('; ').find(c => c.startsWith(name + '='));

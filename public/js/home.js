@@ -37,7 +37,7 @@ async function showAdPopup() {
       <a class="btn" href="/book-detail.html?id=${book.id}">Xem sách ngay</a>
     </div>`;
   overlay.querySelector('.popup-close').onclick = () => {
-    setCookie(POPUP_COOKIE, '1', 30);              // ghi nhớ bằng cookie 30 ngày
+    setCookie(POPUP_COOKIE, '1');                  // lưu session cookie: không hiện lại trong phiên, đóng trình duyệt sẽ tự xóa
     overlay.remove();
   };
   document.body.appendChild(overlay);
