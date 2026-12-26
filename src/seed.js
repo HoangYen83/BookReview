@@ -4,12 +4,12 @@ const { hashPassword } = require('./utils/password');
 
 // Sách mẫu (thể loại + ảnh bìa tự thiết kế trong public/img/covers)
 const SAMPLE_BOOKS = [
-  ['Đắc Nhân Tâm', 'Dale Carnegie', 'Kỹ năng sống', 'Cuốn sách kinh điển về nghệ thuật giao tiếp và ứng xử.', '/img/covers/dac-nhan-tam.svg', 1],
-  ['Nhà Giả Kim', 'Paulo Coelho', 'Tiểu thuyết', 'Câu chuyện về hành trình theo đuổi ước mơ của chàng chăn cừu Santiago.', '/img/covers/nha-gia-kim.svg', 0],
-  ['Tuổi Trẻ Đáng Giá Bao Nhiêu', 'Rosie Nguyễn', 'Kỹ năng sống', 'Chia sẻ về học tập, trải nghiệm và những lựa chọn của tuổi trẻ.', '/img/covers/tuoi-tre.svg', 0],
-  ['Dế Mèn Phiêu Lưu Ký', 'Tô Hoài', 'Thiếu nhi', 'Tác phẩm thiếu nhi nổi tiếng kể về cuộc phiêu lưu của chú Dế Mèn.', '/img/covers/de-men.svg', 0],
-  ['Hoàng Tử Bé', 'Antoine de Saint-Exupéry', 'Tiểu thuyết', 'Câu chuyện triết lý nhẹ nhàng về tình bạn, tình yêu và cách nhìn cuộc sống.', '/img/covers/hoang-tu-be.svg', 0],
-  ['Tôi Thấy Hoa Vàng Trên Cỏ Xanh', 'Nguyễn Nhật Ánh', 'Tiểu thuyết', 'Những ký ức tuổi thơ trong trẻo ở một vùng quê Việt Nam.', '/img/covers/hoa-vang.svg', 0]
+  ['Đắc Nhân Tâm', 'Dale Carnegie', 'Kỹ năng sống', 'Cuốn sách kinh điển về nghệ thuật giao tiếp và ứng xử.', '/uploads/1796565133672-392f0189.jpg', 1],
+  ['Nhà Giả Kim', 'Paulo Coelho', 'Tiểu thuyết', 'Câu chuyện về hành trình theo đuổi ước mơ của chàng chăn cừu Santiago.', '/uploads/1796565102518-b98debae.jpg', 0],
+  ['Tuổi Trẻ Đáng Giá Bao Nhiêu', 'Rosie Nguyễn', 'Kỹ năng sống', 'Chia sẻ về học tập, trải nghiệm và những lựa chọn của tuổi trẻ.', '/uploads/1796565071960-21787234.jpg', 0],
+  ['Dế Mèn Phiêu Lưu Ký', 'Tô Hoài', 'Thiếu nhi', 'Tác phẩm thiếu nhi nổi tiếng kể về cuộc phiêu lưu của chú Dế Mèn.', '/uploads/1796565043862-51c55b42.webp', 0],
+  ['Hoàng Tử Bé', 'Antoine de Saint-Exupéry', 'Tiểu thuyết', 'Câu chuyện triết lý nhẹ nhàng về tình bạn, tình yêu và cách nhìn cuộc sống.', '/uploads/1796564996424-6dac8a91.jpg', 0],
+  ['Tôi Thấy Hoa Vàng Trên Cỏ Xanh', 'Nguyễn Nhật Ánh', 'Tiểu thuyết', 'Những ký ức tuổi thơ trong trẻo ở một vùng quê Việt Nam.', '/uploads/1796564965675-db78667a.jpg', 0]
 ];
 
 async function ensureColumn(table, column, ddl) {
@@ -49,8 +49,11 @@ module.exports = async function seed() {
     } else {
       // sách mẫu đã có từ trước: bổ sung thể loại + ảnh bìa nếu còn trống
       await db.query(
-        `UPDATE books SET cover_url = COALESCE(cover_url, ?),
-           category = IF(category = 'Khác', ?, category) WHERE id = ?`, [cover, category, rows[0].id]);
+        `UPDATE books SET cover_url = CASE
+           WHEN cover_url IS NULL OR cover_url LIKE '/img/covers/%' THEN ?
+           ELSE cover_url
+         END,
+         category = IF(category = 'Khác', ?, category) WHERE id = ?`, [cover, category, rows[0].id]);
     }
   }
   // luôn có 1 sách quảng cáo cho popup

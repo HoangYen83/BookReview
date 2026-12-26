@@ -13,17 +13,28 @@ INSERT IGNORE INTO users (username, name, email, password, role) VALUES ('minh',
 
 -- 2. Sách (6 cuốn, 3 thể loại; Đắc Nhân Tâm là sách quảng cáo ở popup trang chủ)
 INSERT INTO books (title, author, category, description, cover_url, is_ad)
-SELECT 'Đắc Nhân Tâm', 'Dale Carnegie', 'Kỹ năng sống', 'Cuốn sách kinh điển về nghệ thuật giao tiếp và ứng xử.', '/img/covers/dac-nhan-tam.svg', 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM books WHERE title = 'Đắc Nhân Tâm');
+SELECT 'Đắc Nhân Tâm', 'Dale Carnegie', 'Kỹ năng sống', 'Cuốn sách kinh điển về nghệ thuật giao tiếp và ứng xử.', '/uploads/1796565133672-392f0189.jpg', 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM books WHERE title = 'Đắc Nhân Tâm');
 INSERT INTO books (title, author, category, description, cover_url, is_ad)
-SELECT 'Nhà Giả Kim', 'Paulo Coelho', 'Tiểu thuyết', 'Câu chuyện về hành trình theo đuổi ước mơ của chàng chăn cừu Santiago.', '/img/covers/nha-gia-kim.svg', 0 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM books WHERE title = 'Nhà Giả Kim');
+SELECT 'Nhà Giả Kim', 'Paulo Coelho', 'Tiểu thuyết', 'Câu chuyện về hành trình theo đuổi ước mơ của chàng chăn cừu Santiago.', '/uploads/1796565102518-b98debae.jpg', 0 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM books WHERE title = 'Nhà Giả Kim');
 INSERT INTO books (title, author, category, description, cover_url, is_ad)
-SELECT 'Tuổi Trẻ Đáng Giá Bao Nhiêu', 'Rosie Nguyễn', 'Kỹ năng sống', 'Chia sẻ về học tập, trải nghiệm và những lựa chọn của tuổi trẻ.', '/img/covers/tuoi-tre.svg', 0 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM books WHERE title = 'Tuổi Trẻ Đáng Giá Bao Nhiêu');
+SELECT 'Tuổi Trẻ Đáng Giá Bao Nhiêu', 'Rosie Nguyễn', 'Kỹ năng sống', 'Chia sẻ về học tập, trải nghiệm và những lựa chọn của tuổi trẻ.', '/uploads/1796565071960-21787234.jpg', 0 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM books WHERE title = 'Tuổi Trẻ Đáng Giá Bao Nhiêu');
 INSERT INTO books (title, author, category, description, cover_url, is_ad)
-SELECT 'Dế Mèn Phiêu Lưu Ký', 'Tô Hoài', 'Thiếu nhi', 'Tác phẩm thiếu nhi nổi tiếng kể về cuộc phiêu lưu của chú Dế Mèn.', '/img/covers/de-men.svg', 0 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM books WHERE title = 'Dế Mèn Phiêu Lưu Ký');
+SELECT 'Dế Mèn Phiêu Lưu Ký', 'Tô Hoài', 'Thiếu nhi', 'Tác phẩm thiếu nhi nổi tiếng kể về cuộc phiêu lưu của chú Dế Mèn.', '/uploads/1796565043862-51c55b42.webp', 0 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM books WHERE title = 'Dế Mèn Phiêu Lưu Ký');
 INSERT INTO books (title, author, category, description, cover_url, is_ad)
-SELECT 'Hoàng Tử Bé', 'Antoine de Saint-Exupéry', 'Tiểu thuyết', 'Câu chuyện triết lý nhẹ nhàng về tình bạn, tình yêu và cách nhìn cuộc sống.', '/img/covers/hoang-tu-be.svg', 0 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM books WHERE title = 'Hoàng Tử Bé');
+SELECT 'Hoàng Tử Bé', 'Antoine de Saint-Exupéry', 'Tiểu thuyết', 'Câu chuyện triết lý nhẹ nhàng về tình bạn, tình yêu và cách nhìn cuộc sống.', '/uploads/1796564996424-6dac8a91.jpg', 0 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM books WHERE title = 'Hoàng Tử Bé');
 INSERT INTO books (title, author, category, description, cover_url, is_ad)
-SELECT 'Tôi Thấy Hoa Vàng Trên Cỏ Xanh', 'Nguyễn Nhật Ánh', 'Tiểu thuyết', 'Những ký ức tuổi thơ trong trẻo ở một vùng quê Việt Nam.', '/img/covers/hoa-vang.svg', 0 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM books WHERE title = 'Tôi Thấy Hoa Vàng Trên Cỏ Xanh');
+SELECT 'Tôi Thấy Hoa Vàng Trên Cỏ Xanh', 'Nguyễn Nhật Ánh', 'Tiểu thuyết', 'Những ký ức tuổi thơ trong trẻo ở một vùng quê Việt Nam.', '/uploads/1796564965675-db78667a.jpg', 0 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM books WHERE title = 'Tôi Thấy Hoa Vàng Trên Cỏ Xanh');
+
+-- UPDATE books SET cover_url = CASE id
+--   WHEN 1 THEN '/uploads/1796565133672-392f0189.jpg'
+--   WHEN 2 THEN '/uploads/1796565102518-b98debae.jpg'
+--   WHEN 3 THEN '/uploads/1796565071960-21787234.jpg'
+--   WHEN 4 THEN '/uploads/1796565043862-51c55b42.webp'
+--   WHEN 5 THEN '/uploads/1796564996424-6dac8a91.jpg'
+--   WHEN 6 THEN '/uploads/1796564965675-db78667a.jpg'
+--   ELSE cover_url
+-- END
+-- WHERE id IN (1,2,3,4,5,6);
 
 -- 3. Bình luận và đánh giá (8 bình luận)
 INSERT INTO comments (book_id, name, email, content, rating)
